@@ -57,7 +57,7 @@ jobs:
       - name: Refresh Steam Replay snapshot
         run: node scripts/update-steam-replay.mjs
         env:
-          STEAM_REPLAY_URL: "https://s.team/y25/gnkcbvhr?l=english"
+          STEAM_REPLAY_URLS: "https://s.team/y25/gnkcbvhr?l=english,https://s.team/y26/gnkcbvhr?l=english"
 
       - name: Cross-check suggested games
         run: node scripts/update-game-suggestion-status.mjs

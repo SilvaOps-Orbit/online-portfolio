@@ -1,7 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const outputPath = new URL("../data/steam.json", import.meta.url);
-const replayUrl = process.env.STEAM_REPLAY_URL || "https://s.team/y25/gnkcbvhr?l=english";
+const replayUrls = (process.env.STEAM_REPLAY_URLS || process.env.STEAM_REPLAY_URL || "https://s.team/y25/gnkcbvhr?l=english")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean);
 
 function decodeHtmlAttribute(value) {
   return value
@@ -128,19 +131,28 @@ async function buildReplaySnapshot(html, steamData) {
 
 async function main() {
   const steamData = JSON.parse(await readFile(outputPath, "utf8"));
-  try {
-    const html = await fetchText(replayUrl);
-    steamData.replay = await buildReplaySnapshot(html, steamData);
-  } catch (error) {
-    if (!steamData.replay) throw error;
-    steamData.replay = {
-      ...steamData.replay,
-      stale: true,
-      status: `Steam Replay refresh unavailable; showing the last saved snapshot.`,
-      lastAttemptAt: new Date().toISOString()
-    };
-    console.warn(error instanceof Error ? error.message : String(error));
+  const snapshots = new Map((steamData.replays || (steamData.replay ? [steamData.replay] : []))
+    .map((snapshot) => [Number(snapshot.year), snapshot]));
+  for (const url of replayUrls) {
+    try {
+      const html = await fetchText(url);
+      const snapshot = await buildReplaySnapshot(html, steamData);
+      snapshots.set(snapshot.year, snapshot);
+    } catch (error) {
+      console.warn(`${url}: ${error instanceof Error ? error.message : String(error)}`);
+      const savedYear = Number(url.match(/y(\d{2})\//i)?.[1]) + 2000;
+      const saved = snapshots.get(savedYear);
+      if (saved) snapshots.set(savedYear, {
+        ...saved,
+        stale: true,
+        status: "Steam Replay refresh unavailable; showing the last saved snapshot.",
+        lastAttemptAt: new Date().toISOString()
+      });
+    }
   }
+  steamData.replays = [...snapshots.values()].sort((a, b) => Number(a.year || 0) - Number(b.year || 0));
+  steamData.replay = steamData.replays[steamData.replays.length - 1] || steamData.replay;
+  if (!steamData.replay) throw new Error("No Steam Replay snapshot is available.");
 
   const imageKeys = ["currentlyPlaying", "mostPlayed", "achievements", "completedGames", "storeHighlights", "preorderWatch"];
   imageKeys.forEach((key) => {
@@ -149,7 +161,7 @@ async function main() {
     }
   });
   await writeFile(outputPath, `${JSON.stringify(steamData, null, 2)}\n`, "utf8");
-  console.log(`Updated Steam Replay ${steamData.replay.year} snapshot.`);
+  console.log(`Updated Steam Replay snapshots: ${steamData.replays.map((snapshot) => snapshot.year).join(", ")}.`);
 }
 
 await main();

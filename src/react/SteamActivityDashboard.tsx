@@ -499,7 +499,21 @@ function GameList({ items = [], label, pageSize = 6 }: GameListProps) {
 
 // The "Steam Replay" section: a year-in-review snapshot. Shows headline metrics, an
 // input-split (controller vs keyboard/mouse), top games, and percentile bragging rights.
-function SteamReplayPanel({ replay }: { replay: NonNullable<SteamData["replay"]> }) {
+function SteamReplayPanel({ replay, replays = [] }: { replay: NonNullable<SteamData["replay"]>; replays?: NonNullable<SteamData["replays"]> }) {
+  const yearlyReplays = useMemo(() => {
+    const snapshots = replays.length ? replays : [replay];
+    return snapshots.slice().sort((a, b) => Number(a.year || 0) - Number(b.year || 0));
+  }, [replay, replays]);
+  const [replayIndex, setReplayIndex] = useState(() => Math.max(0, yearlyReplays.findIndex((snapshot) => snapshot.year === replay.year)));
+  useEffect(() => {
+    setReplayIndex(Math.max(0, yearlyReplays.findIndex((snapshot) => snapshot.year === replay.year)));
+  }, [replay.year, yearlyReplays]);
+  useEffect(() => {
+    if (yearlyReplays.length < 2) return;
+    const timer = window.setInterval(() => setReplayIndex((index) => (index + 1) % yearlyReplays.length), 7600);
+    return () => window.clearInterval(timer);
+  }, [yearlyReplays.length]);
+  replay = yearlyReplays[replayIndex] || replay;
   const topGames = replay.topGames || [];
   // Clamp the controller percentage into 0–100 so the meter bars can't overflow.
   const controllerPercent = Math.min(100, Math.max(0, Number(replay.controllerPercent || 0)));
@@ -1149,7 +1163,7 @@ function SteamActivityDashboard() {
       <SteamCommunityQueue steam={steam} />
       <SteamReleaseCalendar events={releaseSnapshot?.events?.length ? releaseSnapshot.events : steam.releaseCalendar} snapshot={releaseSnapshot} />
       <SteamInsightsDeck steam={steam} />
-      {steam.replay?.year && <SteamReplayPanel replay={steam.replay} />}
+      {steam.replay?.year && <SteamReplayPanel replay={steam.replay} replays={steam.replays} />}
       {/* Store-radar marquee: the ticker list is duplicated so the CSS can loop seamlessly.
           The second copy is hidden from assistive tech and skipped via tabIndex. */}
       <div className="steam-store-strip"><span className="steam-label">Steam Store Radar</span><div className="store-marquee" aria-label="Steam store highlights"><div className="store-marquee-track">{[...ticker, ...ticker].map((item, index) => <a className="store-deal" key={`${item.appid || item.title}-${index}`} href={item.url || "https://store.steampowered.com/"} target="_blank" rel="noopener noreferrer" aria-hidden={index >= ticker.length || undefined} tabIndex={index >= ticker.length ? -1 : undefined}><span className="store-deal-tag">{item.tag || item.category || "Steam"}</span><span className="store-deal-title">{item.title || item.name}</span><span className="store-deal-price">{item.price || "Price TBA"}</span>{Boolean(item.discount) && <span className="store-deal-discount">{item.discount}% off</span>}</a>)}</div></div></div>
