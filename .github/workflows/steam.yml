@@ -54,7 +54,7 @@ jobs:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           STEAM_ID: "76561199192411740"
 
-      - name: Refresh Steam Replay snapshot
+      - name: Refresh Steam Replay snapshots
         run: node scripts/update-steam-replay.mjs
         env:
           STEAM_REPLAY_URLS: "https://s.team/y25/gnkcbvhr?l=english,https://s.team/y26/gnkcbvhr?l=english"

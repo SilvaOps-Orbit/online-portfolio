@@ -230,6 +230,7 @@ export interface SteamData {
   preorderWatch?: SteamItem[];
   replay?: SteamReplay;
   replays?: SteamReplay[];
+  replayHistory?: SteamReplay[];
   insights?: SteamInsights;
   spending?: SteamSpending;
   releaseCalendar?: SteamReleaseEvent[];

@@ -384,6 +384,8 @@ function withLastValues(output, previous) {
     result.replay = previous.replay;
   }
 
+  if (previous.replayHistory) result.replayHistory = previous.replayHistory;
+
   if (previous.insights) {
     if (!result.insights) {
       result.insights = previous.insights;
