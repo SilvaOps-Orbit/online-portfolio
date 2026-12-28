@@ -11135,3 +11135,15 @@ body.tech-lab-open {
     animation: none;
   }
 }
+
+.steam-replay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.steam-replay-controls .is-active {
+  border-color: var(--accent, #63e6be);
+  font-weight: 700;
+}

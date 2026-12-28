@@ -1055,18 +1055,18 @@
   "status": "Steam data refreshed successfully.",
   "replay": {
     "year": 2025,
-    "generatedAt": "2026-07-19T05:16:57.920Z",
-    "lastGoodAt": "2026-07-19T05:16:57.920Z",
+    "generatedAt": "2026-12-28T00:20:51.922Z",
+    "lastGoodAt": "2026-12-28T00:20:51.922Z",
     "stale": false,
     "status": "Steam Replay 2025 refreshed from the public share page.",
     "source": "Steam Replay public share",
-    "sourceUrl": "https://store.steampowered.com/replay/76561199192411740/2025?l=english",
+    "sourceUrl": "https://store.steampowered.com/replay/76561199192411740/2025",
     "totalHours": 411,
     "totalSessions": 532,
     "gamesPlayed": 35,
     "newGames": 19,
     "achievements": 359,
-    "rareAchievements": 147,
+    "rareAchievements": 135,
     "longestStreak": 20,
     "controllerPercent": 57,
     "gamesPercentile": 94,
@@ -1076,7 +1076,7 @@
       {
         "appid": 1938090,
         "title": "Call of Duty®",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1783440243",
+        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797617946",
         "url": "https://store.steampowered.com/app/1938090/",
         "hours": 143.4,
         "sessions": 137,
@@ -1085,7 +1085,7 @@
       {
         "appid": 949230,
         "title": "Cities: Skylines II",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/949230/header.jpg?t=1782861918",
+        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/949230/header.jpg?t=1796220173",
         "url": "https://store.steampowered.com/app/949230/",
         "hours": 66.2,
         "sessions": 112,
@@ -1094,12 +1094,112 @@
       {
         "appid": 526870,
         "title": "Satisfactory",
-        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1780413533",
+        "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
         "url": "https://store.steampowered.com/app/526870/",
         "hours": 52.1,
         "sessions": 30,
         "playtimePercent": 12.7
       }
     ]
-  }
+  },
+  "replayHistory": [
+    {
+      "year": 2025,
+      "generatedAt": "2026-12-28T00:20:51.922Z",
+      "lastGoodAt": "2026-12-28T00:20:51.922Z",
+      "stale": false,
+      "status": "Steam Replay 2025 refreshed from the public share page.",
+      "source": "Steam Replay public share",
+      "sourceUrl": "https://store.steampowered.com/replay/76561199192411740/2025",
+      "totalHours": 411,
+      "totalSessions": 532,
+      "gamesPlayed": 35,
+      "newGames": 19,
+      "achievements": 359,
+      "rareAchievements": 135,
+      "longestStreak": 20,
+      "controllerPercent": 57,
+      "gamesPercentile": 94,
+      "achievementsPercentile": 97,
+      "streakPercentile": 83,
+      "topGames": [
+        {
+          "appid": 1938090,
+          "title": "Call of Duty®",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797617946",
+          "url": "https://store.steampowered.com/app/1938090/",
+          "hours": 143.4,
+          "sessions": 137,
+          "playtimePercent": 34.9
+        },
+        {
+          "appid": 949230,
+          "title": "Cities: Skylines II",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/949230/header.jpg?t=1796220173",
+          "url": "https://store.steampowered.com/app/949230/",
+          "hours": 66.2,
+          "sessions": 112,
+          "playtimePercent": 16.1
+        },
+        {
+          "appid": 526870,
+          "title": "Satisfactory",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/526870/header.jpg?t=1791192059",
+          "url": "https://store.steampowered.com/app/526870/",
+          "hours": 52.1,
+          "sessions": 30,
+          "playtimePercent": 12.7
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "generatedAt": "2026-12-28T00:20:52.929Z",
+      "lastGoodAt": "2026-12-28T00:20:52.929Z",
+      "stale": false,
+      "status": "Steam Replay 2026 refreshed from the public share page.",
+      "source": "Steam Replay public share",
+      "sourceUrl": "https://store.steampowered.com/replay/76561199192411740/2026",
+      "totalHours": 863,
+      "totalSessions": 872,
+      "gamesPlayed": 90,
+      "newGames": 63,
+      "achievements": 493,
+      "rareAchievements": 125,
+      "longestStreak": 42,
+      "controllerPercent": 48.8,
+      "gamesPercentile": 98,
+      "achievementsPercentile": 98,
+      "streakPercentile": 93,
+      "topGames": [
+        {
+          "appid": 1938090,
+          "title": "Call of Duty®",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797617946",
+          "url": "https://store.steampowered.com/app/1938090/",
+          "hours": 329.9,
+          "sessions": 229,
+          "playtimePercent": 38.2
+        },
+        {
+          "appid": 394360,
+          "title": "Hearts of Iron IV",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/394360/67bbd0057627fc2244793bcdd09260c2539499cf/header.jpg?t=1797594898",
+          "url": "https://store.steampowered.com/app/394360/",
+          "hours": 168.5,
+          "sessions": 192,
+          "playtimePercent": 19.5
+        },
+        {
+          "appid": 3751950,
+          "title": "Assassin's Creed Black Flag Resynced",
+          "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3751950/9b046115b1663a4be2b252712328e4f6c162da68/header.jpg?t=1797858728",
+          "url": "https://store.steampowered.com/app/3751950/",
+          "hours": 77.8,
+          "sessions": 50,
+          "playtimePercent": 9
+        }
+      ]
+    }
+  ]
 }

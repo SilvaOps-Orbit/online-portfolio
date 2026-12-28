@@ -499,7 +499,7 @@ function GameList({ items = [], label, pageSize = 6 }: GameListProps) {
 
 // The "Steam Replay" section: a year-in-review snapshot. Shows headline metrics, an
 // input-split (controller vs keyboard/mouse), top games, and percentile bragging rights.
-function SteamReplayPanel({ replay }: { replay: NonNullable<SteamData["replay"]> }) {
+function SteamReplaySnapshot({ replay }: { replay: NonNullable<SteamData["replay"]> }) {
   const topGames = replay.topGames || [];
   // Clamp the controller percentage into 0–100 so the meter bars can't overflow.
   const controllerPercent = Math.min(100, Math.max(0, Number(replay.controllerPercent || 0)));
@@ -528,6 +528,36 @@ function SteamReplayPanel({ replay }: { replay: NonNullable<SteamData["replay"]>
       <div className="steam-replay-footer"><div><Trophy aria-hidden="true" /><span><strong>{Number(replay.rareAchievements || 0)}</strong><b>Rare achievements</b><small>Achievements Steam classifies as rare. Your overall achievement activity ranked above {Number(replay.achievementsPercentile || 0)}% of players.</small></span></div><div><TrendingUp aria-hidden="true" /><span><strong>{Number(replay.gamesPercentile || 0)}th percentile</strong><b>Game variety</b><small>You played more different games than {Number(replay.gamesPercentile || 0)}% of Steam players in this Replay.</small></span></div><div><CalendarClock aria-hidden="true" /><span><strong>{replay.lastGoodAt ? formatDate(replay.lastGoodAt) : `Replay ${replay.year || 2025}`}</strong><b>Snapshot captured</b><small>The last successful public Steam Replay refresh preserved between live updates.</small></span></div></div>
     </section>
   );
+}
+
+function SteamReplayPanel({ steam }: { steam: SteamData }) {
+  const snapshots = steam.replayHistory?.length ? steam.replayHistory : steam.replay ? [steam.replay] : [];
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches || localStorage.getItem("portfolio-reduced-motion") === "true");
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches || localStorage.getItem("portfolio-reduced-motion") === "true");
+    media.addEventListener("change", update);
+    const observer = new MutationObserver(update);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-reduced-motion"] });
+    document.addEventListener("click", update);
+    return () => { media.removeEventListener("change", update); observer.disconnect(); document.removeEventListener("click", update); };
+  }, []);
+  useEffect(() => {
+    if (snapshots.length < 2 || paused || reducedMotion) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % snapshots.length), 12000);
+    return () => window.clearInterval(timer);
+  }, [snapshots.length, paused, reducedMotion]);
+  const selected = snapshots[index] || snapshots[0];
+  if (!selected) return null;
+  return <div className="steam-replay-rotation">
+    {snapshots.length > 1 && <div className="steam-replay-controls" aria-label="Steam Replay year selector">
+      {snapshots.map((entry, yearIndex) => <button key={entry.year} type="button" className={"button ghost" + (yearIndex === index ? " is-active" : "")} aria-pressed={yearIndex === index} onClick={() => setIndex(yearIndex)}>{entry.year}</button>)}
+      {!reducedMotion && <button type="button" className="button ghost" onClick={() => setPaused(!paused)}>{paused ? "Resume rotation" : "Pause rotation"}</button>}
+    </div>}
+    <SteamReplaySnapshot replay={selected} />
+  </div>;
 }
 
 function SteamShowcaseStage({ steam }: { steam: SteamData }) {
@@ -1149,7 +1179,7 @@ function SteamActivityDashboard() {
       <SteamCommunityQueue steam={steam} />
       <SteamReleaseCalendar events={releaseSnapshot?.events?.length ? releaseSnapshot.events : steam.releaseCalendar} snapshot={releaseSnapshot} />
       <SteamInsightsDeck steam={steam} />
-      {steam.replay?.year && <SteamReplayPanel replay={steam.replay} />}
+      {steam.replay?.year && <SteamReplayPanel steam={steam} />}
       {/* Store-radar marquee: the ticker list is duplicated so the CSS can loop seamlessly.
           The second copy is hidden from assistive tech and skipped via tabIndex. */}
       <div className="steam-store-strip"><span className="steam-label">Steam Store Radar</span><div className="store-marquee" aria-label="Steam store highlights"><div className="store-marquee-track">{[...ticker, ...ticker].map((item, index) => <a className="store-deal" key={`${item.appid || item.title}-${index}`} href={item.url || "https://store.steampowered.com/"} target="_blank" rel="noopener noreferrer" aria-hidden={index >= ticker.length || undefined} tabIndex={index >= ticker.length ? -1 : undefined}><span className="store-deal-tag">{item.tag || item.category || "Steam"}</span><span className="store-deal-title">{item.title || item.name}</span><span className="store-deal-price">{item.price || "Price TBA"}</span>{Boolean(item.discount) && <span className="store-deal-discount">{item.discount}% off</span>}</a>)}</div></div></div>
