@@ -220,7 +220,7 @@ window.PORTFOLIO_CONFIG = {
     courses: [
       {
         id: "diploma-ict",
-        title: "Diploma of Information Technology",
+        title: "ICT50220 (1) - Diploma of Information Technology",
         category: "Qualification",
         provider: "Swinburne University of Technology",
         duration: "12 months",
@@ -229,15 +229,33 @@ window.PORTFOLIO_CONFIG = {
         amountPaid: null,
         currency: "AUD",
         priceNote: "2026 advertised full fee. Change amountPaid to your actual subsidised, loan-covered, or out-of-pocket amount.",
-        status: "pre-approved",
+        status: "accepted",
         startDate: "2027-03-01",
         endDate: "",
         courseUrl: "https://www.swinburne.edu.au/course/tafe/diploma-of-information-technology-advanced-networking-cyber-security/",
         certificateUrl: "",
         certificateImageUrl: "",
-        qualification: "Diploma of ICT (Advanced Networking, Cyber Security)",
+        qualification: "Game development and animation elective",
         description:
-          "Builds the networking, systems, cyber security, troubleshooting, and documentation base that supports both technical work and future defence goals."
+          "Accepted Diploma of Information Technology. Includes the game development and animation elective. Builds a technical foundation for future cyber security study.",
+      },
+      {
+        id: "bachelor-cyber-security",
+        title: "BA-CYB (1) - Bachelor of Cyber Security",
+        category: "Qualification",
+        provider: "TBC",
+        duration: "TBC",
+        currency: "AUD",
+        priceNote: "Conditional pathway: available after completing the Diploma of Information Technology, with a scholarship.",
+        status: "conditional",
+        startDate: "",
+        endDate: "",
+        courseUrl: "",
+        certificateUrl: "",
+        certificateImageUrl: "",
+        qualification: "Bachelor of Cyber Security",
+        description:
+          "Conditional on completing ICT50220 (1) - Diploma of Information Technology and receiving a scholarship."
       },
       {
         id: "cert-ii-security",
@@ -500,6 +518,7 @@ window.PORTFOLIO_CONFIG = {
         summary: "Complete the study, security, leadership, resilience, and preparation pieces that build the foundation.",
         courseIds: [
           "diploma-ict",
+          "bachelor-cyber-security",
           "cert-ii-security",
           "cert-iii-security",
           "mental-health-first-aid",
