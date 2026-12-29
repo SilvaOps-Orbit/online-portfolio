@@ -82,7 +82,8 @@ export function statusProgress(value?: string): number {
   if (["complete", "completed", "certified", "uploaded"].includes(status)) return 100;
   if (["in-progress", "current", "active"].includes(status)) return 45;
   if (["ready", "booked", "scheduled"].includes(status)) return 20;
-  if (["pre-approved", "preapproved", "applied", "application-submitted", "accepted"].includes(status)) return 3;
+  if (status === "accepted") return 10;
+  if (["pre-approved", "preapproved", "applied", "application-submitted"].includes(status)) return 3;
   return 0;
 }
 

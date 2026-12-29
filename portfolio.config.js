@@ -246,8 +246,8 @@ window.PORTFOLIO_CONFIG = {
         provider: "TBC",
         duration: "TBC",
         currency: "AUD",
-        priceNote: "Conditional pathway: available after completing the Diploma of Information Technology, with a scholarship.",
-        status: "conditional",
+        priceNote: "Accepted conditionally, subject to completing the Diploma of Information Technology and the scholarship requirement.",
+        status: "accepted",
         startDate: "",
         endDate: "",
         courseUrl: "",
@@ -255,7 +255,7 @@ window.PORTFOLIO_CONFIG = {
         certificateImageUrl: "",
         qualification: "Bachelor of Cyber Security",
         description:
-          "Conditional on completing ICT50220 (1) - Diploma of Information Technology and receiving a scholarship."
+          "Accepted conditionally, subject to completing ICT50220 (1) - Diploma of Information Technology and receiving a scholarship."
       },
       {
         id: "cert-ii-security",
