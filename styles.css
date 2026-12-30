@@ -4467,6 +4467,14 @@ html.user-reduced-motion *::after {
 .spotify-capsule-song-art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: linear-gradient(135deg, color-mix(in srgb, var(--wrapped-a) 40%, #10161a), color-mix(in srgb, var(--wrapped-b) 38%, #10161a)); }
 .spotify-capsule-song strong { overflow-wrap: anywhere; }
 .spotify-capsule-no-songs { color: color-mix(in srgb, #fff 68%, var(--wrapped-c)); line-height: 1.45; }
+.spotify-moment-catalog { margin-top: 14px; border-top: 1px solid color-mix(in srgb, var(--wrapped-c) 24%, var(--line)); }
+.spotify-moment-catalog summary { padding: 12px 0 4px; color: var(--wrapped-a); font-size: 0.78rem; font-weight: 900; cursor: pointer; }
+.spotify-moment-catalog-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+.spotify-moment-catalog-list article { display: grid; gap: 4px; padding: 10px; border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); background: color-mix(in srgb, #10161a 72%, transparent); }
+.spotify-moment-catalog-list article.is-captured { border-color: color-mix(in srgb, var(--wrapped-a) 52%, var(--line)); background: color-mix(in srgb, var(--wrapped-a) 7%, #10161a); }
+.spotify-moment-catalog-list strong { color: #fffdf7; font-size: 0.76rem; }
+.spotify-moment-catalog-list small { color: var(--wrapped-a); font-size: 0.63rem; font-weight: 850; }
+.spotify-moment-catalog-list p { margin: 2px 0 0; color: color-mix(in srgb, #fff 66%, var(--wrapped-c)); font-size: 0.68rem; line-height: 1.45; }
 .spotify-capsule-briefing button { width: fit-content; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--wrapped-c) 45%, var(--line)); border-radius: 4px; background: transparent; color: var(--wrapped-c); font: inherit; font-size: 0.72rem; font-weight: 850; cursor: pointer; }
 @keyframes spotify-capsule-briefing-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 

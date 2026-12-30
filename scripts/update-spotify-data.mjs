@@ -7,6 +7,7 @@ const clientSecret = process.env.SPOTIFY_CLIENT_SECRET || "";
 const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN || "";
 const outputPath = new URL("../data/spotify.json", import.meta.url);
 const archiveOutputPath = new URL("../data/spotify-history.json", import.meta.url);
+const momentCatalogPath = new URL("../data/music-moment-catalog.json", import.meta.url);
 const EXCLUDED_PLAYLIST_TITLES = new Set(["sex"]);
 
 function isExcludedPlaylist(playlist) {
@@ -1008,11 +1009,205 @@ async function enrichArchiveArtwork(token) {
   await writeFile(archiveOutputPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 }
 
+function sydneyParts(value) {
+  const date = new Date(value || "");
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-AU", {
+    timeZone: "Australia/Sydney",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+    weekday: "short"
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return { day: `${values.year}-${values.month}-${values.day}`, hour: Number(values.hour), weekday: values.weekday };
+}
+
+function countValues(values) {
+  const counts = new Map();
+  values.filter(Boolean).forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+  return counts;
+}
+
+function detectMoment(rule, history) {
+  const dated = history.map((track) => ({ track, date: new Date(track.playedAt || "") }))
+    .filter((entry) => !Number.isNaN(entry.date.getTime()));
+  if (!dated.length) return null;
+  const latest = Math.max(...dated.map((entry) => entry.date.getTime()));
+  const cutoff = latest - Number(rule.windowHours || 24) * 3_600_000;
+  const events = dated.filter((entry) => entry.date.getTime() >= cutoff).sort((a, b) => a.date - b.date);
+  const names = (track) => cleanText(track.title, 160);
+  const artists = (track) => Array.isArray(track.artists) ? track.artists.map((artist) => cleanText(artist, 100)).filter(Boolean) : [];
+  const groupBy = (keyFn) => {
+    const groups = new Map();
+    events.forEach((entry) => {
+      const key = keyFn(entry.track);
+      if (!key) return;
+      const group = groups.get(key) || [];
+      group.push(entry.track);
+      groups.set(key, group);
+    });
+    return groups;
+  };
+  const trackGroups = groupBy(names);
+  const artistGroups = groupBy((track) => artists(track)[0]);
+  const albumGroups = groupBy((track) => cleanText(track.albumTitle || track.contextTitle, 160));
+  const dates = events.map((entry) => ({ ...entry, local: sydneyParts(entry.track.playedAt) }));
+  const distinctArtists = new Set(events.flatMap((entry) => artists(entry.track)));
+  const distinctTracks = new Set(events.map((entry) => names(entry.track)).filter(Boolean));
+  const weekend = (entry) => ["Sat", "Sun"].includes(entry.local?.weekday);
+  const getMaxGroup = (groups) => [...groups.entries()].sort((a, b) => b[1].length - a[1].length)[0] || ["", []];
+  const sessions = [];
+  for (const entry of events) {
+    const current = sessions.at(-1);
+    const gap = current ? entry.date.getTime() - current.at(-1).date.getTime() : Infinity;
+    if (!current || gap > 45 * 60_000) sessions.push([entry]);
+    else current.push(entry);
+  }
+  const session = sessions.sort((a, b) => b.length - a.length)[0] || [];
+  let value = 0;
+  let selectedTracks = [];
+  switch (rule.metric) {
+    case "track-repeat": {
+      const [name, tracks] = getMaxGroup(trackGroups);
+      value = tracks.length;
+      selectedTracks = tracks;
+      if (name) rule.evidence = `“${name}” played ${value} times`;
+      break;
+    }
+    case "artist-focus": {
+      const [artist, tracks] = getMaxGroup(artistGroups);
+      value = tracks.length;
+      selectedTracks = tracks;
+      if (artist) rule.evidence = `${artist} appeared ${value} times`;
+      break;
+    }
+    case "track-variety": value = distinctTracks.size; break;
+    case "artist-variety": value = distinctArtists.size; break;
+    case "late-night": value = dates.filter((entry) => entry.local && (entry.local.hour >= 22 || entry.local.hour < 5)).length; break;
+    case "early-morning": value = dates.filter((entry) => entry.local && entry.local.hour >= 5 && entry.local.hour < 9).length; break;
+    case "afternoon": value = dates.filter((entry) => entry.local && entry.local.hour >= 12 && entry.local.hour < 17).length; break;
+    case "evening": value = dates.filter((entry) => entry.local && entry.local.hour >= 17 && entry.local.hour < 22).length; break;
+    case "weekend": value = dates.filter(weekend).length; break;
+    case "weekday": value = dates.filter((entry) => entry.local && !weekend(entry)).length; break;
+    case "active-days": value = new Set(dates.map((entry) => entry.local?.day).filter(Boolean)).size; break;
+    case "session-tracks": value = session.length; selectedTracks = session.map((entry) => entry.track); break;
+    case "session-minutes": value = Math.floor(session.reduce((sum, entry) => sum + Number(entry.track.durationMs || 0), 0) / 60_000); selectedTracks = session.map((entry) => entry.track); break;
+    case "album-repeat": {
+      const [, tracks] = getMaxGroup(albumGroups);
+      value = tracks.length;
+      selectedTracks = tracks;
+      break;
+    }
+    case "album-variety": value = new Set(events.map((entry) => cleanText(entry.track.albumTitle || entry.track.contextTitle, 160)).filter(Boolean)).size; break;
+    case "long-tracks": selectedTracks = events.filter((entry) => Number(entry.track.durationMs || 0) >= 360_000).map((entry) => entry.track); value = new Set(selectedTracks.map(names)).size; break;
+    case "short-tracks": selectedTracks = events.filter((entry) => Number(entry.track.durationMs || 0) > 0 && Number(entry.track.durationMs) < 120_000).map((entry) => entry.track); value = new Set(selectedTracks.map(names)).size; break;
+    case "repeat-days": {
+      const daysByTrack = new Map();
+      dates.forEach((entry) => {
+        const name = names(entry.track);
+        if (!name || !entry.local) return;
+        const days = daysByTrack.get(name) || new Set();
+        days.add(entry.local.day);
+        daysByTrack.set(name, days);
+      });
+      const [name, days] = [...daysByTrack.entries()].sort((a, b) => b[1].size - a[1].size)[0] || ["", new Set()];
+      value = days.size;
+      selectedTracks = trackGroups.get(name) || [];
+      if (name) rule.evidence = `“${name}” appeared on ${value} separate days`;
+      break;
+    }
+    case "new-releases": {
+      const recent = events.filter((entry) => {
+        const release = new Date(entry.track.releaseDate || "");
+        return !Number.isNaN(release.getTime()) && release <= entry.date && entry.date - release <= 90 * 86_400_000;
+      });
+      selectedTracks = recent.map((entry) => entry.track);
+      value = new Set(selectedTracks.map(names)).size;
+      break;
+    }
+    case "artist-switches": {
+      const artistsInSession = session.map((entry) => artists(entry.track)[0]).filter(Boolean);
+      value = artistsInSession.slice(1).reduce((total, artist, index) => total + Number(artist !== artistsInSession[index]), 0);
+      selectedTracks = session.map((entry) => entry.track);
+      break;
+    }
+    case "artist-share": {
+      const [artist, tracks] = getMaxGroup(artistGroups);
+      value = events.length ? Math.round(tracks.length / events.length * 100) : 0;
+      selectedTracks = tracks;
+      if (artist) rule.evidence = `${artist} made up ${value}% of this window`;
+      break;
+    }
+    case "same-hour-days": {
+      const daysByHour = new Map();
+      dates.forEach((entry) => {
+        if (!entry.local) return;
+        const days = daysByHour.get(entry.local.hour) || new Set();
+        days.add(entry.local.day);
+        daysByHour.set(entry.local.hour, days);
+      });
+      value = Math.max(0, ...[...daysByHour.values()].map((days) => days.size));
+      break;
+    }
+    case "artist-pair": {
+      const pairs = [];
+      events.forEach((entry) => {
+        const pair = artists(entry.track).slice(0, 2).sort();
+        if (pair.length === 2) pairs.push(pair.join(" + "));
+      });
+      value = Math.max(0, ...countValues(pairs).values());
+      break;
+    }
+    case "album-session": {
+      const counts = countValues(session.map((entry) => cleanText(entry.track.albumTitle || entry.track.contextTitle, 160)));
+      value = Math.max(0, ...counts.values());
+      selectedTracks = session.map((entry) => entry.track);
+      break;
+    }
+  }
+  if (value < Number(rule.threshold || 1)) return null;
+  if (!selectedTracks.length) selectedTracks = events.map((entry) => entry.track);
+  const uniqueTracks = [...new Map(selectedTracks.filter((track) => names(track)).map((track) => [names(track), track])).values()].slice(0, 5);
+  return {
+    id: `auto-${rule.id}`,
+    catalogId: rule.id,
+    automatic: true,
+    date: new Date(latest).toISOString().slice(0, 10),
+    title: rule.title,
+    note: `${rule.description} ${rule.evidence ? `${rule.evidence}.` : `Observed ${value} ${rule.metric.replace(/-/g, " ")} in the latest ${rule.windowHours}-hour window.`}`,
+    entities: uniqueTracks.map((track) => cleanText(track.title, 120)),
+    tracks: uniqueTracks.map((track) => ({ title: cleanText(track.title, 120), image: cleanText(track.image, 500) })),
+    triggerValue: value
+  };
+}
+
+async function addAutomaticMoments(recentlyPlayed) {
+  const snapshot = await readArchiveData();
+  if (!snapshot?.archive) return;
+  const archive = snapshot.archive;
+  const catalog = JSON.parse(await readFile(momentCatalogPath, "utf8"));
+  const combined = [...(archive.recentlyPlayed || []), ...(recentlyPlayed || [])]
+    .filter((track) => track?.title && track?.playedAt);
+  const unique = [...new Map(combined.map((track) => [`${track.playedAt}|${track.title}|${(track.artists || []).join("|")}`, track])).values()];
+  const prior = Array.isArray(archive.soundCapsule) ? archive.soundCapsule : [];
+  const alreadyCreated = new Set(prior.map((moment) => moment.id));
+  const generated = catalog
+    .filter((rule) => !alreadyCreated.has(`auto-${rule.id}`))
+    .map((rule) => detectMoment(rule, unique))
+    .filter(Boolean);
+  archive.soundCapsule = [...generated, ...prior].slice(0, 80);
+  await writeFile(archiveOutputPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+}
+
 async function main() {
   const previous = await readExistingData();
 
   if (!clientId || !clientSecret || !refreshToken) {
     const archive = await readArchiveData();
+    await addAutomaticMoments(archive?.archive?.recentlyPlayed || []);
     const hasPreviousValues = Boolean(lastUsefulTrack(previous) || previous?.insights?.recentlyPlayed?.length || previous?.insights?.taste?.shortTerm?.artists?.length);
     const source = hasPreviousValues
       ? fallbackData("spotify-missing-secrets")
@@ -1078,6 +1273,7 @@ async function main() {
     };
   const hasLiveSignals = Boolean(profile || playlists.length || tasteResult.ready || recentlyPlayed.length || activeTrack);
   await enrichArchiveArtwork(token);
+  await addAutomaticMoments(recentlyPlayed);
   const archive = await readArchiveData();
   const archiveOutput = archiveFallbackData(
     "spotify-archive-fallback",

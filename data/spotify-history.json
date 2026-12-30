@@ -679,6 +679,272 @@
     },
     "soundCapsule": [
       {
+        "id": "auto-artist-variety-20",
+        "catalogId": "artist-variety-20",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "Twenty artist day",
+        "note": "Twenty different artists appeared in a week. Observed 22 artist variety in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 22
+      },
+      {
+        "id": "auto-late-night-3",
+        "catalogId": "late-night-3",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "After-hours listening",
+        "note": "At least three tracks played between 10 pm and 5 am. Observed 4 late night in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 4
+      },
+      {
+        "id": "auto-early-morning-3",
+        "catalogId": "early-morning-3",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "First sound of the day",
+        "note": "At least three tracks played between 5 am and 9 am. Observed 20 early morning in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 20
+      },
+      {
+        "id": "auto-early-morning-8",
+        "catalogId": "early-morning-8",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "Morning regular",
+        "note": "Eight tracks played between 5 am and 9 am in a week. Observed 20 early morning in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 20
+      },
+      {
+        "id": "auto-weekday-15",
+        "catalogId": "weekday-15",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "Weekday companion",
+        "note": "Fifteen tracks played from Monday through Friday. Observed 20 weekday in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 20
+      },
+      {
+        "id": "auto-album-repeat-4",
+        "catalogId": "album-repeat-4",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "Back to the same album",
+        "note": "Tracks from one album appeared four times in a week. Observed 24 album repeat in the latest 168-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 24
+      },
+      {
+        "id": "auto-album-repeat-8",
+        "catalogId": "album-repeat-8",
+        "automatic": true,
+        "date": "2026-07-25",
+        "title": "Album on rotation",
+        "note": "Tracks from one album appeared eight times in a month. Observed 24 album repeat in the latest 720-hour window.",
+        "entities": [
+          "First of the Year (Equinox)",
+          "SPLAT",
+          "A Bar Song (Tipsy) [Remix}",
+          "Church (feat. Teddy Verseti)",
+          "SAN DIEGO VIP"
+        ],
+        "tracks": [
+          {
+            "title": "First of the Year (Equinox)",
+            "image": ""
+          },
+          {
+            "title": "SPLAT",
+            "image": ""
+          },
+          {
+            "title": "A Bar Song (Tipsy) [Remix}",
+            "image": ""
+          },
+          {
+            "title": "Church (feat. Teddy Verseti)",
+            "image": ""
+          },
+          {
+            "title": "SAN DIEGO VIP",
+            "image": ""
+          }
+        ],
+        "triggerValue": 24
+      },
+      {
         "id": "capsule-26",
         "date": "2026-01-04",
         "title": "PROPORTION_LISTENING_ENTITY",
@@ -697,8 +963,14 @@
           "Loving The Shark"
         ],
         "tracks": [
-          { "title": "Gone", "image": "https://i.scdn.co/image/ab67616d0000b273ff8a4276b3be31c839557439" },
-          { "title": "Loving The Shark", "image": "https://i.scdn.co/image/ab67616d0000b27362588625c75057dba6d32e34" }
+          {
+            "title": "Gone",
+            "image": "https://i.scdn.co/image/ab67616d0000b273ff8a4276b3be31c839557439"
+          },
+          {
+            "title": "Loving The Shark",
+            "image": "https://i.scdn.co/image/ab67616d0000b27362588625c75057dba6d32e34"
+          }
         ]
       },
       {
@@ -714,8 +986,14 @@
           "All Eyez On Me (ft. Big Syke)"
         ],
         "tracks": [
-          { "title": "She Will Be Loved - Radio Mix", "image": "https://i.scdn.co/image/ab67616d0000b27392f2d790c6a97b195f66d51e" },
-          { "title": "All Eyez On Me (ft. Big Syke)", "image": "https://i.scdn.co/image/ab67616d0000b273073aebff28f79959d2543596" }
+          {
+            "title": "She Will Be Loved - Radio Mix",
+            "image": "https://i.scdn.co/image/ab67616d0000b27392f2d790c6a97b195f66d51e"
+          },
+          {
+            "title": "All Eyez On Me (ft. Big Syke)",
+            "image": "https://i.scdn.co/image/ab67616d0000b273073aebff28f79959d2543596"
+          }
         ]
       },
       {
@@ -754,7 +1032,10 @@
           "leavemealone"
         ],
         "tracks": [
-          { "title": "leavemealone", "image": "https://i.scdn.co/image/ab67616d0000b273b8214e85ae9938a8e2a54b19" }
+          {
+            "title": "leavemealone",
+            "image": "https://i.scdn.co/image/ab67616d0000b273b8214e85ae9938a8e2a54b19"
+          }
         ]
       },
       {
@@ -767,8 +1048,14 @@
           "HIGHWAY"
         ],
         "tracks": [
-          { "title": "My Gang", "image": "https://i.scdn.co/image/ab67616d0000b273cdc411a61def302ad7e9a67b" },
-          { "title": "HIGHWAY", "image": "https://i.scdn.co/image/ab67616d0000b27310f1529189fc3921727e9f45" }
+          {
+            "title": "My Gang",
+            "image": "https://i.scdn.co/image/ab67616d0000b273cdc411a61def302ad7e9a67b"
+          },
+          {
+            "title": "HIGHWAY",
+            "image": "https://i.scdn.co/image/ab67616d0000b27310f1529189fc3921727e9f45"
+          }
         ]
       },
       {
@@ -788,8 +1075,14 @@
           "Intro"
         ],
         "tracks": [
-          { "title": "deep in it", "image": "https://i.scdn.co/image/ab67616d0000b2737746e291c442b50b4dfe6806" },
-          { "title": "Intro", "image": "https://i.scdn.co/image/ab67616d0000b27395d5d85909d5deb5cee9f311" }
+          {
+            "title": "deep in it",
+            "image": "https://i.scdn.co/image/ab67616d0000b2737746e291c442b50b4dfe6806"
+          },
+          {
+            "title": "Intro",
+            "image": "https://i.scdn.co/image/ab67616d0000b27395d5d85909d5deb5cee9f311"
+          }
         ]
       },
       {

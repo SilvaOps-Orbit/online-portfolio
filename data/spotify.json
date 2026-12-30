@@ -1,25 +1,1226 @@
 {
-  "generatedAt": "2026-07-08T00:00:00.000Z",
-  "source": "fallback",
-  "status": "Spotify is ready for API secrets. Add Spotify GitHub secrets to publish live listening and playlists.",
+  "generatedAt": "2026-12-30T00:12:27.221Z",
+  "source": "spotify-archive-fallback",
+  "status": "Showing last saved Spotify values from 2026-07-08T00:00:00.000Z. Spotify secrets are not available to this refresh.",
+  "refreshError": "Spotify secrets are not available to this refresh.",
   "profile": {
     "displayName": "Spotify",
     "url": ""
   },
   "current": {
-    "title": "Spotify not connected yet",
-    "meta": "Live listening needs Spotify API secrets",
-    "note": "The browser will only read generated data/spotify.json.",
+    "id": "archive-0-packet-loss",
+    "title": "Packet Loss",
+    "meta": "Istasha",
+    "note": "Last saved listening from the approved archive",
+    "artists": [
+      "Istasha"
+    ],
     "image": "",
-    "url": ""
+    "url": "",
+    "playedAt": "2026-07-25T23:59:00",
+    "durationMs": 74309,
+    "contextType": "Archive replay",
+    "contextTitle": "Spotify listening history",
+    "isPlaying": false,
+    "source": "spotify-archive"
+  },
+  "lastTrack": {
+    "id": "archive-0-packet-loss",
+    "title": "Packet Loss",
+    "meta": "Istasha",
+    "note": "Saved Spotify listening history",
+    "artists": [
+      "Istasha"
+    ],
+    "image": "",
+    "url": "",
+    "playedAt": "2026-07-25T23:59:00",
+    "durationMs": 74309,
+    "contextType": "Archive replay",
+    "contextTitle": "Spotify listening history",
+    "isPlaying": false,
+    "source": "spotify-archive"
   },
   "playlists": [
     {
-      "title": "Public playlists pending",
-      "meta": "Spotify API",
-      "note": "Add SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, and SPOTIFY_REFRESH_TOKEN in GitHub Actions secrets.",
+      "title": "Curated playlist archive",
+      "meta": "6 playlists / 3,182 tracks",
+      "note": "Saved public summary while Spotify reconnects.",
       "image": "",
       "url": ""
     }
-  ]
+  ],
+  "insights": {
+    "taste": {
+      "shortTerm": {
+        "artists": [
+          {
+            "id": "artist-skrillex",
+            "title": "Skrillex",
+            "meta": "38.2 hrs across 922 plays",
+            "image": "",
+            "count": 922
+          },
+          {
+            "id": "artist-twelve-foot-ninja",
+            "title": "Twelve Foot Ninja",
+            "meta": "32.7 hrs across 612 plays",
+            "image": "",
+            "count": 612
+          },
+          {
+            "id": "artist-nf",
+            "title": "NF",
+            "meta": "23.5 hrs across 379 plays",
+            "image": "",
+            "count": 379
+          },
+          {
+            "id": "artist-sik-world",
+            "title": "Sik World",
+            "meta": "14.4 hrs across 287 plays",
+            "image": "",
+            "count": 287
+          },
+          {
+            "id": "artist-c418",
+            "title": "C418",
+            "meta": "10.9 hrs across 255 plays",
+            "image": "",
+            "count": 255
+          },
+          {
+            "id": "artist-khantrast",
+            "title": "Khantrast",
+            "meta": "8 hrs across 232 plays",
+            "image": "",
+            "count": 232
+          },
+          {
+            "id": "artist-inzo",
+            "title": "INZO",
+            "meta": "7.7 hrs across 128 plays",
+            "image": "",
+            "count": 128
+          },
+          {
+            "id": "artist-the-prodigy",
+            "title": "The Prodigy",
+            "meta": "6.8 hrs across 104 plays",
+            "image": "",
+            "count": 104
+          },
+          {
+            "id": "artist-jack",
+            "title": "Jack Ü",
+            "meta": "6.7 hrs across 124 plays",
+            "image": "",
+            "count": 124
+          },
+          {
+            "id": "artist-salvatore-ganacci",
+            "title": "Salvatore Ganacci",
+            "meta": "5.7 hrs across 117 plays",
+            "image": "",
+            "count": 117
+          }
+        ],
+        "tracks": [
+          {
+            "id": "track-sofi-needs-a-ladder-deadmau5",
+            "title": "SOFI Needs A Ladder - deadmau5",
+            "meta": "2.9 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-overthinker-inzo",
+            "title": "Overthinker - INZO",
+            "meta": "2.4 hrs across 37 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-leavemealone-fred-again",
+            "title": "leavemealone - Fred again..",
+            "meta": "2.2 hrs across 38 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-sins-with-sueco-wesghost-red-leather",
+            "title": "SINS (with Sueco & WesGhost) - Red Leather",
+            "meta": "2.1 hrs across 35 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-when-a-fire-starts-to-burn-disclosure",
+            "title": "When A Fire Starts To Burn - Disclosure",
+            "meta": "1.9 hrs across 23 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-angst-inzo",
+            "title": "Angst - INZO",
+            "meta": "1.7 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-numb-r-nin",
+            "title": "NUMB - RØNIN",
+            "meta": "1.7 hrs across 30 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-trust-nf",
+            "title": "TRUST - NF",
+            "meta": "1.6 hrs across 26 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-jungle-mome-boys",
+            "title": "Jungle - Mome Boys",
+            "meta": "1.6 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-bayside-radio-edit-obsk-r",
+            "title": "Bayside - Radio Edit - Obskür",
+            "meta": "1.6 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          }
+        ]
+      },
+      "mediumTerm": {
+        "artists": [
+          {
+            "id": "artist-skrillex",
+            "title": "Skrillex",
+            "meta": "38.2 hrs across 922 plays",
+            "image": "",
+            "count": 922
+          },
+          {
+            "id": "artist-twelve-foot-ninja",
+            "title": "Twelve Foot Ninja",
+            "meta": "32.7 hrs across 612 plays",
+            "image": "",
+            "count": 612
+          },
+          {
+            "id": "artist-nf",
+            "title": "NF",
+            "meta": "23.5 hrs across 379 plays",
+            "image": "",
+            "count": 379
+          },
+          {
+            "id": "artist-sik-world",
+            "title": "Sik World",
+            "meta": "14.4 hrs across 287 plays",
+            "image": "",
+            "count": 287
+          },
+          {
+            "id": "artist-c418",
+            "title": "C418",
+            "meta": "10.9 hrs across 255 plays",
+            "image": "",
+            "count": 255
+          },
+          {
+            "id": "artist-khantrast",
+            "title": "Khantrast",
+            "meta": "8 hrs across 232 plays",
+            "image": "",
+            "count": 232
+          },
+          {
+            "id": "artist-inzo",
+            "title": "INZO",
+            "meta": "7.7 hrs across 128 plays",
+            "image": "",
+            "count": 128
+          },
+          {
+            "id": "artist-the-prodigy",
+            "title": "The Prodigy",
+            "meta": "6.8 hrs across 104 plays",
+            "image": "",
+            "count": 104
+          },
+          {
+            "id": "artist-jack",
+            "title": "Jack Ü",
+            "meta": "6.7 hrs across 124 plays",
+            "image": "",
+            "count": 124
+          },
+          {
+            "id": "artist-salvatore-ganacci",
+            "title": "Salvatore Ganacci",
+            "meta": "5.7 hrs across 117 plays",
+            "image": "",
+            "count": 117
+          }
+        ],
+        "tracks": [
+          {
+            "id": "track-sofi-needs-a-ladder-deadmau5",
+            "title": "SOFI Needs A Ladder - deadmau5",
+            "meta": "2.9 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-overthinker-inzo",
+            "title": "Overthinker - INZO",
+            "meta": "2.4 hrs across 37 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-leavemealone-fred-again",
+            "title": "leavemealone - Fred again..",
+            "meta": "2.2 hrs across 38 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-sins-with-sueco-wesghost-red-leather",
+            "title": "SINS (with Sueco & WesGhost) - Red Leather",
+            "meta": "2.1 hrs across 35 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-when-a-fire-starts-to-burn-disclosure",
+            "title": "When A Fire Starts To Burn - Disclosure",
+            "meta": "1.9 hrs across 23 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-angst-inzo",
+            "title": "Angst - INZO",
+            "meta": "1.7 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-numb-r-nin",
+            "title": "NUMB - RØNIN",
+            "meta": "1.7 hrs across 30 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-trust-nf",
+            "title": "TRUST - NF",
+            "meta": "1.6 hrs across 26 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-jungle-mome-boys",
+            "title": "Jungle - Mome Boys",
+            "meta": "1.6 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-bayside-radio-edit-obsk-r",
+            "title": "Bayside - Radio Edit - Obskür",
+            "meta": "1.6 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          }
+        ]
+      },
+      "longTerm": {
+        "artists": [
+          {
+            "id": "artist-skrillex",
+            "title": "Skrillex",
+            "meta": "38.2 hrs across 922 plays",
+            "image": "",
+            "count": 922
+          },
+          {
+            "id": "artist-twelve-foot-ninja",
+            "title": "Twelve Foot Ninja",
+            "meta": "32.7 hrs across 612 plays",
+            "image": "",
+            "count": 612
+          },
+          {
+            "id": "artist-nf",
+            "title": "NF",
+            "meta": "23.5 hrs across 379 plays",
+            "image": "",
+            "count": 379
+          },
+          {
+            "id": "artist-sik-world",
+            "title": "Sik World",
+            "meta": "14.4 hrs across 287 plays",
+            "image": "",
+            "count": 287
+          },
+          {
+            "id": "artist-c418",
+            "title": "C418",
+            "meta": "10.9 hrs across 255 plays",
+            "image": "",
+            "count": 255
+          },
+          {
+            "id": "artist-khantrast",
+            "title": "Khantrast",
+            "meta": "8 hrs across 232 plays",
+            "image": "",
+            "count": 232
+          },
+          {
+            "id": "artist-inzo",
+            "title": "INZO",
+            "meta": "7.7 hrs across 128 plays",
+            "image": "",
+            "count": 128
+          },
+          {
+            "id": "artist-the-prodigy",
+            "title": "The Prodigy",
+            "meta": "6.8 hrs across 104 plays",
+            "image": "",
+            "count": 104
+          },
+          {
+            "id": "artist-jack",
+            "title": "Jack Ü",
+            "meta": "6.7 hrs across 124 plays",
+            "image": "",
+            "count": 124
+          },
+          {
+            "id": "artist-salvatore-ganacci",
+            "title": "Salvatore Ganacci",
+            "meta": "5.7 hrs across 117 plays",
+            "image": "",
+            "count": 117
+          }
+        ],
+        "tracks": [
+          {
+            "id": "track-sofi-needs-a-ladder-deadmau5",
+            "title": "SOFI Needs A Ladder - deadmau5",
+            "meta": "2.9 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-overthinker-inzo",
+            "title": "Overthinker - INZO",
+            "meta": "2.4 hrs across 37 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-leavemealone-fred-again",
+            "title": "leavemealone - Fred again..",
+            "meta": "2.2 hrs across 38 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-sins-with-sueco-wesghost-red-leather",
+            "title": "SINS (with Sueco & WesGhost) - Red Leather",
+            "meta": "2.1 hrs across 35 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-when-a-fire-starts-to-burn-disclosure",
+            "title": "When A Fire Starts To Burn - Disclosure",
+            "meta": "1.9 hrs across 23 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-angst-inzo",
+            "title": "Angst - INZO",
+            "meta": "1.7 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-numb-r-nin",
+            "title": "NUMB - RØNIN",
+            "meta": "1.7 hrs across 30 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-trust-nf",
+            "title": "TRUST - NF",
+            "meta": "1.6 hrs across 26 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-jungle-mome-boys",
+            "title": "Jungle - Mome Boys",
+            "meta": "1.6 hrs across 33 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          },
+          {
+            "id": "track-bayside-radio-edit-obsk-r",
+            "title": "Bayside - Radio Edit - Obskür",
+            "meta": "1.6 hrs across 32 plays",
+            "note": "Saved Spotify listening history",
+            "artists": [],
+            "image": "",
+            "url": "",
+            "playedAt": "",
+            "durationMs": 0,
+            "contextType": "Archive replay",
+            "contextTitle": "Spotify listening history",
+            "isPlaying": false,
+            "source": "spotify-archive"
+          }
+        ]
+      }
+    },
+    "recentlyPlayed": [
+      {
+        "id": "archive-0-packet-loss",
+        "title": "Packet Loss",
+        "meta": "Istasha",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Istasha"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-25T23:59:00",
+        "durationMs": 74309,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-1-flowers-by-her-grave",
+        "title": "flowers by her grave",
+        "meta": "Savage Ga$p",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Savage Ga$p"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-25T23:51:00",
+        "durationMs": 155429,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-2-break-shit",
+        "title": "Break Shit",
+        "meta": "Jasiah",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Jasiah"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-25T23:39:00",
+        "durationMs": 52770,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-3-febreze-feat-2-chainz-",
+        "title": "Febreze (feat. 2 Chainz)",
+        "meta": "Jack Ü",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Jack Ü"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-25T23:06:00",
+        "durationMs": 38809,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-4-my-mother-told-me-vikings-anthem",
+        "title": "My Mother Told Me - Vikings Anthem",
+        "meta": "L.B. One",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "L.B. One"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T07:07:00",
+        "durationMs": 197250,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-5-tell-me-why-1991-remix",
+        "title": "Tell Me Why - 1991 Remix",
+        "meta": "Supermode",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Supermode"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T07:04:00",
+        "durationMs": 244224,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-6-1-am",
+        "title": "1 AM",
+        "meta": "Civ",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Civ"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:54:00",
+        "durationMs": 133565,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-7-fake-crew",
+        "title": "Fake Crew",
+        "meta": "KEAN DYSSO",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "KEAN DYSSO"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:51:00",
+        "durationMs": 150507,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-8-soothsayer",
+        "title": "SOOTHSAYER",
+        "meta": "Deathpact",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Deathpact"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:47:00",
+        "durationMs": 207158,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-9-leave-me-like-this",
+        "title": "Leave Me Like This",
+        "meta": "Skrillex",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Skrillex"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:37:00",
+        "durationMs": 188571,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-10-i-got-love-feat-nate-dogg-will-sparks-remix-",
+        "title": "I Got Love (feat. Nate Dogg) [Will Sparks Remix]",
+        "meta": "CYRIL",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "CYRIL"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:25:00",
+        "durationMs": 193433,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-11-beggin-",
+        "title": "Beggin'",
+        "meta": "Måneskin",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Måneskin"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:22:00",
+        "durationMs": 211560,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-12-like-wooh-wooh-radio-edit",
+        "title": "Like Wooh Wooh - Radio Edit",
+        "meta": "Rnbstylerz",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Rnbstylerz"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:18:00",
+        "durationMs": 136189,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-13-spit-in-my-face-",
+        "title": "SPIT IN MY FACE!",
+        "meta": "ThxSoMch",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "ThxSoMch"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:16:00",
+        "durationMs": 147875,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-14-sail",
+        "title": "Sail",
+        "meta": "AWOLNATION",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "AWOLNATION"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T06:03:00",
+        "durationMs": 259093,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-15-centipede",
+        "title": "Centipede",
+        "meta": "Knife Party",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Knife Party"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:59:00",
+        "durationMs": 246770,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-16-godzilla-feat-juice-wrld-",
+        "title": "Godzilla (feat. Juice WRLD)",
+        "meta": "Eminem",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Eminem"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:55:00",
+        "durationMs": 210800,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-17-insert-cash",
+        "title": "Insert Cash",
+        "meta": "Alex Schor",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Alex Schor"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:51:00",
+        "durationMs": 101494,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-18-kingdom",
+        "title": "Kingdom",
+        "meta": "Twelve Foot Ninja",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Twelve Foot Ninja"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:50:00",
+        "durationMs": 221600,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-19-san-diego-vip",
+        "title": "SAN DIEGO VIP",
+        "meta": "Skrillex",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Skrillex"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:46:00",
+        "durationMs": 100164,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-20-church-feat-teddy-verseti-",
+        "title": "Church (feat. Teddy Verseti)",
+        "meta": "T-Pain",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "T-Pain"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:45:00",
+        "durationMs": 241773,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-21-a-bar-song-tipsy-remix-",
+        "title": "A Bar Song (Tipsy) [Remix}",
+        "meta": "Shaboozey",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Shaboozey"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:41:00",
+        "durationMs": 163864,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-22-splat",
+        "title": "SPLAT",
+        "meta": "Connor Price",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Connor Price"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:39:00",
+        "durationMs": 125685,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      },
+      {
+        "id": "archive-23-first-of-the-year-equinox-",
+        "title": "First of the Year (Equinox)",
+        "meta": "Skrillex",
+        "note": "Saved Spotify listening history",
+        "artists": [
+          "Skrillex"
+        ],
+        "image": "",
+        "url": "",
+        "playedAt": "2026-07-24T05:37:00",
+        "durationMs": 261517,
+        "contextType": "Archive replay",
+        "contextTitle": "Spotify listening history",
+        "isPlaying": false,
+        "source": "spotify-archive"
+      }
+    ],
+    "playlistAnalytics": {
+      "sampledTracks": 3182,
+      "estimatedHours": 0,
+      "recurringArtists": [
+        {
+          "id": "artist-skrillex",
+          "title": "Skrillex",
+          "meta": "38.2 hrs across 922 plays",
+          "image": "",
+          "count": 922
+        },
+        {
+          "id": "artist-twelve-foot-ninja",
+          "title": "Twelve Foot Ninja",
+          "meta": "32.7 hrs across 612 plays",
+          "image": "",
+          "count": 612
+        },
+        {
+          "id": "artist-nf",
+          "title": "NF",
+          "meta": "23.5 hrs across 379 plays",
+          "image": "",
+          "count": 379
+        },
+        {
+          "id": "artist-sik-world",
+          "title": "Sik World",
+          "meta": "14.4 hrs across 287 plays",
+          "image": "",
+          "count": 287
+        },
+        {
+          "id": "artist-c418",
+          "title": "C418",
+          "meta": "10.9 hrs across 255 plays",
+          "image": "",
+          "count": 255
+        },
+        {
+          "id": "artist-khantrast",
+          "title": "Khantrast",
+          "meta": "8 hrs across 232 plays",
+          "image": "",
+          "count": 232
+        },
+        {
+          "id": "artist-inzo",
+          "title": "INZO",
+          "meta": "7.7 hrs across 128 plays",
+          "image": "",
+          "count": 128
+        },
+        {
+          "id": "artist-the-prodigy",
+          "title": "The Prodigy",
+          "meta": "6.8 hrs across 104 plays",
+          "image": "",
+          "count": 104
+        },
+        {
+          "id": "artist-jack",
+          "title": "Jack Ü",
+          "meta": "6.7 hrs across 124 plays",
+          "image": "",
+          "count": 124
+        },
+        {
+          "id": "artist-salvatore-ganacci",
+          "title": "Salvatore Ganacci",
+          "meta": "5.7 hrs across 117 plays",
+          "image": "",
+          "count": 117
+        }
+      ],
+      "decades": []
+    },
+    "discovery": [],
+    "scopesReady": false
+  },
+  "stale": true,
+  "lastGoodAt": "2026-07-08T00:00:00.000Z"
 }
