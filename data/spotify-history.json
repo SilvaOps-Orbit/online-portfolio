@@ -695,6 +695,10 @@
         "entities": [
           "Gone",
           "Loving The Shark"
+        ],
+        "tracks": [
+          { "title": "Gone", "image": "https://i.scdn.co/image/ab67616d0000b273ff8a4276b3be31c839557439" },
+          { "title": "Loving The Shark", "image": "https://i.scdn.co/image/ab67616d0000b27362588625c75057dba6d32e34" }
         ]
       },
       {
@@ -708,6 +712,10 @@
           "Skrillex",
           "She Will Be Loved - Radio Mix",
           "All Eyez On Me (ft. Big Syke)"
+        ],
+        "tracks": [
+          { "title": "She Will Be Loved - Radio Mix", "image": "https://i.scdn.co/image/ab67616d0000b27392f2d790c6a97b195f66d51e" },
+          { "title": "All Eyez On Me (ft. Big Syke)", "image": "https://i.scdn.co/image/ab67616d0000b273073aebff28f79959d2543596" }
         ]
       },
       {
@@ -744,6 +752,9 @@
         "note": "Early discovery: leavemealone reached position #6,015 in AU.",
         "entities": [
           "leavemealone"
+        ],
+        "tracks": [
+          { "title": "leavemealone", "image": "https://i.scdn.co/image/ab67616d0000b273b8214e85ae9938a8e2a54b19" }
         ]
       },
       {
@@ -754,6 +765,10 @@
         "entities": [
           "My Gang",
           "HIGHWAY"
+        ],
+        "tracks": [
+          { "title": "My Gang", "image": "https://i.scdn.co/image/ab67616d0000b273cdc411a61def302ad7e9a67b" },
+          { "title": "HIGHWAY", "image": "https://i.scdn.co/image/ab67616d0000b27310f1529189fc3921727e9f45" }
         ]
       },
       {
@@ -771,6 +786,10 @@
         "entities": [
           "deep in it",
           "Intro"
+        ],
+        "tracks": [
+          { "title": "deep in it", "image": "https://i.scdn.co/image/ab67616d0000b2737746e291c442b50b4dfe6806" },
+          { "title": "Intro", "image": "https://i.scdn.co/image/ab67616d0000b27395d5d85909d5deb5cee9f311" }
         ]
       },
       {

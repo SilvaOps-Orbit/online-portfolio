@@ -982,6 +982,28 @@ async function enrichArchiveArtwork(token) {
     track.image = await lookupTrack(inferredTitle, inferredArtist);
   }));
 
+  const soundCapsule = Array.isArray(archive?.soundCapsule) ? archive.soundCapsule : [];
+  const knownArtists = new Set(topArtists.map((artist) => cleanText(artist.title, 100).toLowerCase()).filter(Boolean));
+  await Promise.all(soundCapsule.map(async (moment) => {
+    const type = cleanText(moment.title, 56).toUpperCase();
+    const entities = Array.isArray(moment.entities) ? moment.entities : [];
+    const savedSongNames = Array.isArray(moment.tracks) ? moment.tracks.map((track) => track.title).filter(Boolean) : [];
+    const songNames = savedSongNames.length
+      ? savedSongNames
+      : type === "UNLIKE_COMBINATION" || type === "FIRST_TO_DISCOVER"
+        ? entities
+        : type === "MILESTONE"
+          ? entities.filter((entity) => !knownArtists.has(cleanText(entity, 100).toLowerCase()))
+          : [];
+    const songs = await Promise.all(songNames.map(async (name) => {
+      const title = cleanText(name, 120);
+      if (!title) return null;
+      const image = await lookupTrack(title);
+      return image ? { title, image } : null;
+    }));
+    moment.tracks = songs.filter(Boolean);
+  }));
+
   snapshot.artworkSource = "Spotify Web API public artist and album metadata.";
   await writeFile(archiveOutputPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
 }

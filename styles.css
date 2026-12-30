@@ -4461,6 +4461,12 @@ html.user-reduced-motion *::after {
 .spotify-capsule-briefing > span { color: var(--wrapped-a); font-size: 0.64rem; font-weight: 950; letter-spacing: 0.08em; text-transform: uppercase; }
 .spotify-capsule-briefing strong { color: #fffdf7; font-size: 1rem; }
 .spotify-capsule-briefing p { margin: 0; color: color-mix(in srgb, #fff 72%, var(--wrapped-c)); line-height: 1.55; }
+.spotify-capsule-songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 10px; margin: 4px 0; }
+.spotify-capsule-song { display: grid; gap: 6px; min-width: 0; }
+.spotify-capsule-song img,
+.spotify-capsule-song-art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: linear-gradient(135deg, color-mix(in srgb, var(--wrapped-a) 40%, #10161a), color-mix(in srgb, var(--wrapped-b) 38%, #10161a)); }
+.spotify-capsule-song strong { overflow-wrap: anywhere; }
+.spotify-capsule-no-songs { color: color-mix(in srgb, #fff 68%, var(--wrapped-c)); line-height: 1.45; }
 .spotify-capsule-briefing button { width: fit-content; padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--wrapped-c) 45%, var(--line)); border-radius: 4px; background: transparent; color: var(--wrapped-c); font: inherit; font-size: 0.72rem; font-weight: 850; cursor: pointer; }
 @keyframes spotify-capsule-briefing-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
